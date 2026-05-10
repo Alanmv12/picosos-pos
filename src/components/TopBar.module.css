@@ -1,0 +1,44 @@
+.bar {
+  height: var(--topbar-h);
+  background: #ffffff;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  flex-shrink: 0;
+}
+
+.logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-brand);
+  letter-spacing: 0.5px;
+}
+
+.logo span {
+  color: var(--color-text);
+}
+
+.logo em {
+  font-style: normal;
+  color: var(--color-muted);
+  font-size: 14px;
+  font-weight: 400;
+  margin-left: 4px;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.hora {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-muted);
+  letter-spacing: 1px;
+}

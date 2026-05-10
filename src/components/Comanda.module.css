@@ -1,0 +1,210 @@
+.panel {
+  width: var(--comanda-w);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.titulo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--color-muted);
+}
+
+.btnLimpiar {
+  font-size: 11px;
+  color: var(--color-danger);
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  transition: background 0.15s;
+}
+.btnLimpiar:hover {
+  background: rgba(224, 82, 82, 0.1);
+  border-color: var(--color-danger);
+}
+
+/* Lista scrollable */
+.lista {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+.vacia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 6px;
+  color: var(--color-dimmed);
+  font-size: 13px;
+}
+.vacia small {
+  font-size: 11px;
+}
+
+/* Cada item de la comanda */
+.item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  transition: background 0.1s;
+}
+.item:hover {
+  background: rgba(255,255,255,0.03);
+}
+
+.controles {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btnCantidad {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-surface2);
+  color: var(--color-text);
+  font-size: 14px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.1s;
+  border: 1px solid var(--color-border);
+}
+.btnCantidad:hover:not(:disabled) {
+  background: var(--color-border2);
+}
+.btnCantidad:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+.btnCantidad.mas {
+  /* el + está deshabilitado por ahora, se activa en etapa 2 */
+}
+
+.cantidad {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-brand);
+  min-width: 18px;
+  text-align: center;
+}
+
+.info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.nombre {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.precio {
+  font-size: 11px;
+  color: var(--color-muted);
+}
+
+.subtotalItem {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.btnQuitar {
+  background: transparent;
+  color: var(--color-dimmed);
+  font-size: 12px;
+  padding: 3px;
+  border-radius: var(--radius-sm);
+  transition: color 0.15s;
+  flex-shrink: 0;
+}
+.btnQuitar:hover {
+  color: var(--color-danger);
+}
+
+/* Footer */
+.footer {
+  padding: 12px 14px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  flex-shrink: 0;
+}
+
+.totalRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+
+.totalLabel {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  color: var(--color-muted);
+}
+
+.totalMonto {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-brand);
+}
+
+.btnPagar {
+  width: 100%;
+  padding: 13px;
+  background: var(--color-success);
+  color: #fff;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  border-radius: var(--radius-md);
+  transition: background 0.15s, transform 0.1s;
+}
+.btnPagar:hover:not(:disabled) {
+  background: #43a047;
+}
+.btnPagar:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.btnPagar:disabled {
+  background: var(--color-border2);
+  color: var(--color-dimmed);
+  cursor: not-allowed;
+}
