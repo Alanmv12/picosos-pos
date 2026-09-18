@@ -1,6 +1,6 @@
 .bar {
   height: var(--topbar-h);
-  background: #ffffff;
+  background: #0a0a0a;
   border-bottom: 1px solid var(--color-border);
   display: flex;
   align-items: center;
@@ -9,12 +9,17 @@
   flex-shrink: 0;
 }
 
+.izquierda {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .logo {
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 700;
   color: var(--color-brand);
-  letter-spacing: 0.5px;
 }
 
 .logo span {
@@ -24,15 +29,34 @@
 .logo em {
   font-style: normal;
   color: var(--color-muted);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 400;
   margin-left: 4px;
+}
+
+.mesaActiva {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.separador {
+  font-size: 20px;
+  color: var(--color-dimmed);
+}
+
+.mesaNombre {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-brand);
+  letter-spacing: 0.5px;
 }
 
 .right {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
 }
 
 .hora {
@@ -41,4 +65,18 @@
   font-weight: 600;
   color: var(--color-muted);
   letter-spacing: 1px;
+}
+
+.btnRegresar {
+  background: transparent;
+  border: 1px solid var(--color-border2);
+  color: var(--color-muted);
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  transition: background 0.15s, color 0.15s;
+}
+.btnRegresar:hover {
+  background: var(--color-surface2);
+  color: var(--color-text);
 }

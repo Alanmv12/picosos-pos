@@ -1,0 +1,261 @@
+.pantalla {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  background: var(--color-bg);
+  overflow: hidden;
+}
+
+/* Header */
+.header {
+  padding: 20px 28px 16px;
+  border-bottom: 1px solid var(--color-border);
+  background: #0a0a0a;
+  flex-shrink: 0;
+}
+
+.titulo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-brand);
+  margin-bottom: 4px;
+}
+
+.titulo span { color: var(--color-text); }
+.titulo em {
+  font-style: normal;
+  color: var(--color-muted);
+  font-size: 18px;
+  font-weight: 400;
+  margin-left: 6px;
+}
+
+.subtitulo {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+/* Grid */
+.grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+  padding: 20px 24px;
+  overflow-y: auto;
+  align-content: start;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+/* Tarjeta de mesa */
+.mesa {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  min-height: 130px;
+  text-align: left;
+  gap: 6px;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+  position: relative;
+}
+
+.mesa:hover {
+  background: var(--color-surface2);
+  border-color: var(--color-border2);
+  transform: translateY(-2px);
+}
+
+.mesa:active {
+  transform: scale(0.98);
+}
+
+/* Estados */
+.libre {
+  border-color: var(--color-border);
+}
+
+.ocupada {
+  border-color: var(--color-brand);
+  background: rgba(232, 160, 32, 0.06);
+}
+
+.ocupada:hover {
+  background: rgba(232, 160, 32, 0.12);
+}
+
+/* Para llevar tiene estilo especial */
+.paraLlevar {
+  border-color: var(--color-info);
+  background: rgba(91, 155, 213, 0.06);
+}
+
+.paraLlevar:hover {
+  background: rgba(91, 155, 213, 0.12);
+}
+
+.paraLlevar.ocupada {
+  border-color: var(--color-info);
+}
+
+/* Badge de estado */
+.estadoBadge {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--color-dimmed);
+  text-transform: uppercase;
+}
+
+.ocupada .estadoBadge {
+  color: var(--color-brand);
+}
+
+.paraLlevar .estadoBadge {
+  color: var(--color-info);
+}
+
+/* Nombre de la mesa */
+.mesaNombre {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text);
+  flex: 1;
+}
+
+/* Info cuando tiene items */
+.mesaInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: auto;
+}
+
+.mesaTotal {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-brand);
+}
+
+.mesaItems {
+  font-size: 11px;
+  color: var(--color-muted);
+}
+
+/* Cuando está vacía */
+.mesaVacia {
+  font-size: 11px;
+  color: var(--color-dimmed);
+  margin-top: auto;
+}
+
+/* Grid bloqueado cuando no hay turno */
+.bloqueado {
+  opacity: 0.25;
+  pointer-events: none;
+  filter: blur(2px);
+}
+
+/* Overlay oscuro cuando no hay turno */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  backdrop-filter: blur(6px);
+}
+
+.inicioModal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 48px 56px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border2);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  max-width: 440px;
+  width: 90vw;
+}
+
+.inicioIcon {
+  font-size: 64px;
+  line-height: 1;
+}
+
+.inicioTitulo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--color-brand);
+  letter-spacing: 1px;
+}
+
+.inicioSubtitulo {
+  font-size: 16px;
+  color: var(--color-muted);
+  margin-bottom: 8px;
+}
+
+.btnIniciarGrande {
+  width: 100%;
+  padding: 20px;
+  background: var(--color-success);
+  color: #fff;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  border-radius: var(--radius-md);
+  border: none;
+  box-shadow: 0 6px 24px rgba(76, 175, 80, 0.5);
+  transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+}
+.btnIniciarGrande:hover {
+  background: #43a047;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(76, 175, 80, 0.6);
+}
+.btnIniciarGrande:active {
+  transform: scale(0.97);
+}
+
+/* Barra de turno abajo a la derecha */
+.turnoBar {
+  position: fixed;
+  bottom: 20px;
+  right: 24px;
+  z-index: 10;
+}
+
+.btnCerrarTurno {
+  padding: 14px 28px;
+  background: var(--color-danger);
+  color: #fff;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border-radius: var(--radius-md);
+  border: none;
+  box-shadow: 0 4px 16px rgba(224, 82, 82, 0.4);
+  transition: background 0.15s, transform 0.1s;
+}
+.btnCerrarTurno:hover {
+  background: #c62828;
+  transform: translateY(-2px);
+}
+.btnCerrarTurno:active {
+  transform: scale(0.97);
+}

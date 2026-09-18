@@ -14,27 +14,27 @@ button:focus-visible { outline: 2px solid #e8a020; outline-offset: 2px; }
 
 /* ── Variables ── */
 :root {
-  --color-bg:        #ffffff;   /* fondo negro de toda la app */
-  --color-surface:   #ffffff;   /* fondo del panel de comanda y botones de productos */
-  --color-surface2:  #252525;   /* fondo de botones al pasar el mouse encima */
-  --color-border:    #333333;   /* líneas divisoras entre paneles */
-  --color-border2:   #444444;   /* bordes de botones del numpad en pantalla de pago */
+  --color-bg:        #111111;
+  --color-surface:   #1c1c1c;
+  --color-surface2:  #252525;
+  --color-border:    #333333;
+  --color-border2:   #444444;
 
-  --color-text:      #000000;   /* texto principal: nombres de productos, montos */
-  --color-muted:     #888880;   /* texto secundario: reloj, etiquetas, precio unitario */
-  --color-dimmed:    #555550;   /* texto casi invisible: botón de quitar (la x) */
+  --color-text:      #f0ece4;
+  --color-muted:     #888880;
+  --color-dimmed:    #555550;
 
-  --color-brand:     #e8a020;   /* naranja Picoso's: cantidades, precios, categoría activa */
-  --color-brand-dk:  #c47c10;   /* naranja oscuro: no se usa aún, reservado para hover */
-  --color-success:   #4caf50;   /* verde: botón PAGAR y botón COBRAR */
-  --color-danger:    #e05252;   /* rojo: botón cancelar todo y botón quitar producto */
-  --color-info:      #5b9bd5;   /* azul: monto de efectivo recibido en pantalla de pago */
+  --color-brand:     #e8a020;   /* naranja Picoso's */
+  --color-brand-dk:  #c47c10;
+  --color-success:   #4caf50;
+  --color-danger:    #e05252;
+  --color-info:      #5b9bd5;
 
-  --radius-sm: 6px;   /* redondez de esquinas pequeña: botones de categorías y numpad */
-  --radius-md: 10px;  /* redondez media: botones PAGAR y COBRAR */
-  --radius-lg: 14px;  /* redondez grande: la ventana de pago completa */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
 
-  --topbar-h:   70px;  /* altura de la barra superior con el nombre y reloj */
-  --comanda-w:  280px; /* ancho del panel izquierdo de la comanda */
-  --cats-h:     48px;  /* altura de la barra de categorías */
+  --topbar-h: 42px;
+  --comanda-w: 380px;
+  --cats-h: 48px;
 }

@@ -1,7 +1,7 @@
 import { fmtMXN } from '../data/menu'
 import styles from './Comanda.module.css'
 
-export default function Comanda({ items, onReducir, onQuitar, total, onPagar, onLimpiar }) {
+export default function Comanda({ items, onReducir, onQuitar, total, onPagar, onLimpiar, onGuardarYSalir }) {
   return (
     <aside className={styles.panel}>
       {/* Header */}
@@ -80,6 +80,9 @@ export default function Comanda({ items, onReducir, onQuitar, total, onPagar, on
           disabled={items.length === 0}
         >
           PAGAR
+        </button>
+        <button className={styles.btnGuardar} onClick={onGuardarYSalir}>
+          Guardar y salir
         </button>
       </div>
     </aside>

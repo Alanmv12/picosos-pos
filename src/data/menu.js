@@ -19,6 +19,7 @@ export const PRODUCTOS = [
     categoria: 'Alitas',
     descripcion: 'Crujientes alitas con salsa a elegir + zanahoria, apio y elote',
     popular: true,
+    maxSalsas: 2,
   },
   {
     id: 'ali-kilo',
@@ -27,6 +28,7 @@ export const PRODUCTOS = [
     categoria: 'Alitas',
     descripcion: 'Alitas crujientes con dos salsas a elegir + guarnición',
     popular: true,
+    maxSalsas: 4,
   },
 
   // ── BONELESS ─────────────────────────────────────────────────────────────
@@ -37,6 +39,7 @@ export const PRODUCTOS = [
     categoria: 'Boneless',
     descripcion: 'Pechuga empanizada bañada en tu salsa favorita + apio y zanahoria',
     popular: true,
+    maxSalsas: 1,
   },
   {
     id: 'bon-kilo',
@@ -45,6 +48,7 @@ export const PRODUCTOS = [
     categoria: 'Boneless',
     descripcion: 'Boneless con cuatro salsas a elegir + guarnición',
     popular: false,
+    maxSalsas: 4,
   },
 
   // ── PAPAS ────────────────────────────────────────────────────────────────
@@ -121,6 +125,7 @@ export const PRODUCTOS = [
     categoria: 'Snacks',
     descripcion: 'Salchipulpos Salpicoso\'s, salséalos a tu gusto',
     popular: false,
+    maxSalsas: 1,
   },
   {
     id: 'nachos',
@@ -153,6 +158,7 @@ export const PRODUCTOS = [
     categoria: 'Snacks',
     descripcion: 'Trozo de mozzarella empanizado con centro suave y fundido',
     popular: false,
+    maxSalsas: 1,
   },
   {
     id: 'ques-3',
@@ -161,6 +167,7 @@ export const PRODUCTOS = [
     categoria: 'Snacks',
     descripcion: 'Tres trozos de mozzarella empanizados',
     popular: false,
+    maxSalsas: 3,
   },
   {
     id: 'picositos',

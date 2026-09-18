@@ -74,7 +74,7 @@
 .montoSection {}
 
 .montoLabel {
-  font-size: 11px;
+  font-size: 24px;
   font-weight: 600;
   letter-spacing: 1px;
   color: var(--color-dimmed);
@@ -84,21 +84,21 @@
 
 .montoTotal {
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: 36px;
+  font-size: 40px;
   font-weight: 700;
   color: var(--color-text);
 }
 
 .montoEfectivo {
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: 30px;
+  font-size: 35px;
   font-weight: 700;
   color: var(--color-info);
 }
 
 .montoCambio {
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: 30px;
+  font-size: 35px;
   font-weight: 700;
   color: var(--color-muted);
 }
@@ -111,7 +111,7 @@
 .billetes {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
+  gap: 15px;
   margin-top: 8px;
 }
 
@@ -122,7 +122,7 @@
   border-radius: var(--radius-sm);
   color: var(--color-text);
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: 16px;
+  font-size: 30px;
   font-weight: 600;
   transition: background 0.12s, border-color 0.12s;
 }
@@ -143,10 +143,10 @@
 
 /* Panel derecho: numpad */
 .derecho {
-  width: 220px;
+  width: 270px;
   flex-shrink: 0;
   padding: 16px;
-  display: flex;
+  display: middle;
   flex-direction: column;
   gap: 10px;
 }
@@ -157,7 +157,7 @@
   border-radius: var(--radius-sm);
   padding: 10px 14px;
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: 24px;
+  font-size: 40px;
   font-weight: 700;
   color: var(--color-text);
   text-align: right;
@@ -170,7 +170,7 @@
 .numpad {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 5px;
+  gap: 10px;
   flex: 1;
 }
 
@@ -181,7 +181,7 @@
   border-radius: var(--radius-sm);
   color: var(--color-text);
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: 22px;
+  font-size: 40px;
   font-weight: 600;
   display: flex;
   align-items: center;

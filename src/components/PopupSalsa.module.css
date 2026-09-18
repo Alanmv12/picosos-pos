@@ -1,0 +1,144 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  backdrop-filter: blur(4px);
+}
+
+.modal {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border2);
+  border-radius: var(--radius-lg);
+  width: min(90vw, 480px);
+  overflow: hidden;
+}
+
+/* Header */
+.header {
+  background: #0a0a0a;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.titulo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 4px;
+}
+
+.subtitulo {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.ok { color: var(--color-success); font-weight: 600; }
+.falta { color: var(--color-brand); font-weight: 600; }
+
+/* Salsas */
+.salsas {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 20px;
+}
+
+.emoji {
+  font-size: 16px;
+  min-width: 90px;
+  text-align: right;
+}
+
+.salsaBtn {
+  width: 100%;
+  padding: 18px 20px;
+  background: var(--color-surface2);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.salsaBtn:hover {
+  background: var(--color-border);
+}
+
+.salsaBtn.activa {
+  background: rgba(232, 160, 32, 0.15);
+  border-color: var(--color-brand);
+  color: var(--color-brand);
+}
+
+.salsaBtn.bloqueada {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.check {
+  font-size: 20px;
+  color: var(--color-brand);
+}
+
+.contador {
+  color: var(--color-brand);
+  font-weight: 600;
+}
+
+/* Acciones */
+.acciones {
+  display: flex;
+  gap: 8px;
+  padding: 12px 20px 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+.btnCancelar {
+  flex: 1;
+  padding: 14px;
+  background: transparent;
+  border: 1px solid var(--color-border2);
+  border-radius: var(--radius-md);
+  color: var(--color-muted);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  transition: background 0.15s;
+}
+.btnCancelar:hover {
+  background: var(--color-surface2);
+  color: var(--color-text);
+}
+
+.btnAgregar {
+  flex: 2;
+  padding: 14px;
+  background: var(--color-success);
+  border: none;
+  border-radius: var(--radius-md);
+  color: #fff;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: background 0.15s;
+}
+.btnAgregar:hover:not(:disabled) {
+  background: #43a047;
+}
+.btnAgregar:disabled {
+  background: var(--color-border2);
+  color: var(--color-dimmed);
+  cursor: not-allowed;
+}
