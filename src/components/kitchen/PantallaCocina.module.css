@@ -1,0 +1,22 @@
+.screen { min-height: 100dvh; height: 100dvh; overflow-y: auto; padding: 24px clamp(16px, 4vw, 52px) 36px; background: #111; color: #f0ece4; }
+.header { display:flex; justify-content:space-between; align-items:center; gap:16px; padding-bottom:22px; border-bottom:1px solid #333; }
+.brand { font-size:28px; font-weight:800; color:#e8a020; }.brand span { color:#f0ece4; font-weight:500; }
+.header p,.optimizer p,.taskInfo p,.activeCard p { color:#999; margin-top:5px; }
+.headerActions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.backButton,.exportButton,.optimizeButton,.activeCard button,.startButton { border:0; border-radius:8px; padding:11px 16px; font-weight:700; cursor:pointer; }
+.exportButton { background:transparent; color:#d7c5a4; border:1px solid #59411c; }
+.backButton { background:#252525; color:#eee; border:1px solid #444; }
+.metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:22px 0; }
+.metrics article { background:#1c1c1c; border:1px solid #333; border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:4px; }.metrics strong { font-size:25px; color:#e8a020; }.metrics span { color:#999; font-size:13px; }
+.optimizer { display:flex; justify-content:space-between; align-items:center; gap:20px; padding:20px; background:#201d17; border:1px solid #59411c; border-radius:12px; margin-bottom:22px; }.optimizer h2,.queueSection h2,.historySection h2 { font-size:19px; }.optimizer p { max-width:700px; line-height:1.5; }
+.optimizeButton { background:#e8a020; color:#17120a; white-space:nowrap; }.optimizeButton:disabled { opacity:.45; cursor:not-allowed; }
+.result { margin-top:12px; color:#d7c5a4; font-size:13px; }.comparisons { display:flex; gap:14px; flex-wrap:wrap; margin-top:7px; color:#aaa; }
+.activeCard { display:flex; justify-content:space-between; align-items:center; gap:16px; background:#17251b; border:1px solid #35613d; border-radius:12px; padding:18px; margin-bottom:22px; }.activeCard h2 { margin-top:5px; }.activeCard button { background:#4caf50; color:white; }.status { color:#7bd889; font-size:11px; font-weight:800; letter-spacing:1px; }
+.sectionHeading { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }.sectionHeading span,.muted { color:#888; font-size:13px; }
+.queue { display:flex; flex-direction:column; gap:9px; }.taskCard { display:flex; align-items:center; gap:14px; background:#1c1c1c; border:1px solid #333; border-radius:10px; padding:12px 14px; }.position { width:30px; height:30px; border-radius:8px; display:grid; place-items:center; background:#302719; color:#e8a020; font-weight:800; }.taskInfo { flex:1; min-width:0; }.taskInfo h3 { font-size:15px; }.taskInfo p { font-size:12px; }.duration { color:#e8a020; font-weight:700; white-space:nowrap; }.startButton { background:#e8a020; color:#17120a; padding:9px 14px; }.cancelButton { color:#aaa; background:transparent; font-size:22px; cursor:pointer; padding:4px 8px; }.empty { background:#1c1c1c; border:1px dashed #444; border-radius:10px; padding:30px; text-align:center; color:#999; }
+.historySection { margin-top:28px; }.historyList { margin-top:10px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }.historyList div { display:flex; justify-content:space-between; gap:12px; background:#1b1b1b; padding:10px 12px; border-radius:8px; font-size:13px; }.historyList small { color:#888; white-space:nowrap; }.footerNote { margin-top:24px; color:#777; font-size:12px; }
+@media(max-width:700px) { .screen { padding:16px 12px 28px; }.header { align-items:flex-start; flex-direction:column; }.headerActions { width:100%; }.headerActions button { flex:1; }.metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }.optimizer { align-items:stretch; flex-direction:column; }.optimizeButton { width:100%; }.taskCard { flex-wrap:wrap; }.taskInfo { min-width:calc(100% - 50px); }.historyList { grid-template-columns:1fr; }.activeCard { align-items:flex-start; flex-direction:column; } }
+
+.startButton:disabled { opacity:.35; cursor:not-allowed; }
+
+.acceptance { color:#888; font-size:12px; margin:-10px 0 18px; }

@@ -1,139 +1,92 @@
 # 🌶 Picoso's POS
 
-Sistema de Punto de Venta desarrollado en React para **Picoso's Snack**. Diseñado para ser simple y rápido — pensado para personas que no tienen experiencia con tecnología.
+Punto de venta para Picoso's Snack, desarrollado con React 18 y Vite. Incluye gestión de mesas, comandas, cobro en efectivo, reportes Excel y un módulo de cocina con recomendación de secuencias mediante Algoritmo Genético.
 
----
+## Requisitos
 
-## 📸 Capturas
+- Node.js 18 o superior (recomendado Node.js 20 LTS).
+- npm.
 
-### Pantalla principal
-<!-- Sube una captura de la pantalla de venta y reemplaza la línea de abajo -->
-![Pantalla principal](screenshots/pantalla-principal.png)
-
-### Pantalla de pago
-<!-- Sube una captura de la pantalla de pago y reemplaza la línea de abajo -->
-![Pantalla de pago](screenshots/pantalla-pago.png)
-
----
-
-## ✅ Funcionalidades
-
-- Menú completo de Picoso's organizado por categorías
-- Comanda en tiempo real con suma automática
-- Pantalla de pago en efectivo con botones de billetes rápidos ($20, $50, $100, $200, $500, $1000)
-- Teclado numérico para ingresar montos exactos
-- Cálculo automático de cambio
-- Reloj en tiempo real
-
----
-
-## 🚀 Cómo correrlo
-
-### Requisitos
-- [Node.js 18 o superior](https://nodejs.org)
-
-### Pasos
+## Instalar y ejecutar en Linux
 
 ```bash
-# 1. Clonar el repositorio
-git clone https://github.com/Alanmv12/picosos-pos.git
-
-# 2. Entrar a la carpeta
-cd picosos-pos
-
-# 3. Instalar dependencias (solo la primera vez)
 npm install
-
-# 4. Arrancar
 npm run dev
 ```
 
-Abre tu navegador en `http://localhost:5173`
+Abre `http://localhost:5173`. Para generar la versión de producción: `npm run build`; para previsualizarla: `npm run preview`.
 
----
+## Funciones
 
-## 🗂 Estructura del proyecto
+- Menú por categorías y gestión de 8 mesas + pedidos para llevar.
+- Comandas, cobro en efectivo y reportes de turno en Excel.
+- Pantalla Cocina: enviar productos, iniciar y terminar preparaciones, cancelar trabajos pendientes.
+- Optimización de cola con GA, comparada automáticamente contra FIFO y SPT.
+- Tiempos iniciales editables por producto y ajuste progresivo con tiempos reales.
+- Persistencia local para pruebas en una sola computadora.
+- Esquema SQL y contrato de API documentados para conectar MySQL/MariaDB posteriormente.
 
-```
-picosos-pos/
-├── public/
-│   └── logo.png               ← Logo del negocio
-├── src/
-│   ├── components/
-│   │   ├── TopBar.jsx          ← Barra superior con logo y reloj
-│   │   ├── Comanda.jsx         ← Panel izquierdo: lista de pedidos
-│   │   ├── MenuPanel.jsx       ← Panel derecho: productos por categoría
-│   │   └── PantallaPago.jsx    ← Pantalla de cobro en efectivo
-│   ├── data/
-│   │   └── menu.js             ← ⭐ Productos y precios del menú
-│   ├── hooks/
-│   │   └── useComanda.js       ← Lógica del carrito
-│   ├── styles/
-│   │   └── global.css          ← Colores y tipografía global
-│   ├── App.jsx                 ← Componente raíz
-│   └── main.jsx                ← Punto de entrada
-├── index.html
-├── vite.config.js
-└── package.json
-```
+## Uso de Cocina
 
----
+1. Abre una mesa y agrega productos.
+2. Pulsa **ENVIAR A COCINA**. Cada unidad pendiente se convierte en un trabajo individual.
+3. Regresa a la pantalla de mesas y abre **Cocina**.
+4. El planificador calcula una recomendación. Puedes volver a calcularla con **Optimizar cola**.
+5. Pulsa **Preparar** en el trabajo que el cocinero vaya a realizar y después **Marcar terminado**.
+6. El sistema registra el tiempo real y actualiza gradualmente la estimación de ese producto.
 
-## 🍗 Cómo agregar o editar productos
+El optimizador no inicia trabajos automáticamente y no permite dos preparaciones simultáneas. La persona encargada conserva el control del orden.
 
-Edita el archivo `src/data/menu.js`. Cada producto tiene esta forma:
+## Algoritmo
 
-```js
-{
-  id: 'mi-producto',       // identificador único, sin espacios
-  nombre: 'Mi Producto',   // nombre que aparece en el botón
-  precio: 100,             // precio en pesos MXN, sin signos
-  categoria: 'Snacks',     // debe coincidir exacto con alguna categoría
-  descripcion: '...',      // descripción opcional, para uso futuro
-  popular: true,           // true = aparece en "Lo más pedido"
-}
-```
+El módulo modela una máquina única (un preparador) y trabajos no interrumpibles. El cromosoma es una permutación de IDs de preparación. Usa selección por torneo, Order Crossover, mutación swap y elitismo. La función de costo combina espera ponderada por antigüedad y retraso por comanda cuando se configure un tiempo objetivo. El planificador muestra el mejor resultado entre GA, FIFO y SPT.
 
-### Categorías disponibles
-- Lo más pedido
-- Alitas
-- Boneless
-- Papas
-- Snacks
-- Bebidas
+Los tiempos agregados inicialmente a `src/data/menu.js` son valores de arranque ilustrativos; deben medirse y ajustarse en el negocio. Detalles matemáticos y limitaciones: `docs/OPTIMIZADOR-COCINA.md`.
 
----
+## Persistencia y base de datos
 
-## 🎨 Cómo cambiar colores
+Por defecto no requiere PHP ni MySQL: usa localStorage del navegador. Esto no sincroniza varias computadoras. Para una instalación multiusuario se necesita backend y base de datos central.
 
-Edita las variables en `src/styles/global.css`:
+- Esquema: `database/schema.sql`.
+- Variables de configuración: `.env.example`.
+- Contrato de endpoints y notas de seguridad: `docs/BASE-DE-DATOS.md`.
 
-```css
---color-brand:   #e8a020;  /* naranja principal, precios y categoría activa */
---color-success: #4caf50;  /* verde del botón PAGAR y COBRAR */
---color-danger:  #e05252;  /* rojo del botón cancelar */
---color-bg:      #111111;  /* fondo negro general */
+No se incluye backend PHP; la base de datos no queda conectada automáticamente. No guardes credenciales de base de datos en variables `VITE_*`.
+
+## Estructura nueva
+
+```text
+src/
+├── algorithms/genetic/   # Fitness, población, selección, cruce y mutación
+├── kitchen/              # Planificador, estimador y repositorio
+├── components/kitchen/   # Pantalla de cocina
+└── hooks/useCocina.js    # Estado y operaciones de cocina
 ```
 
----
+## Consola técnica del optimizador
 
-## 🗺 Roadmap
+La interfaz visual se mantiene enfocada en la operación. Para revisar costos Fitness, generaciones, semilla, parámetros, tiempo de cálculo y secuencia recomendada, utiliza la consola de Node:
 
-- [x] Etapa 1 — Pantalla de venta y pago en efectivo
-- [ ] Etapa 2 — Modificadores de salsa para alitas y boneless
-- [ ] Etapa 3 — Historial de ventas del día
-- [ ] Etapa 4 — Reportes y estadísticas
+```bash
+npm run optimizer:console -- help
+npm run optimizer:console                 # escenario demo
+npm run optimizer:console -- analyze examples/kitchen-queue.json
+npm run optimizer:console -- benchmark 30
+```
 
----
+Desde la pantalla Cocina puedes usar **Exportar cola** para descargar los trabajos actuales en JSON. Después analiza el archivo descargado:
 
-## 🛠 Tecnologías
+```bash
+npm run optimizer:console -- analyze ~/Descargas/picosos-cola-....json --seed 123
+```
 
-- [React 18](https://react.dev)
-- [Vite](https://vitejs.dev)
-- CSS Modules
+La consola es independiente de Vite y no imprime diagnósticos técnicos dentro de la interfaz visual. Consulta `docs/CONSOLA-TECNICA.md` para el formato de entrada y las opciones.
 
----
+## Comandos de la aplicación
 
-## 👤 Autor
-
-**Alan** — [@Alanmv12](https://github.com/Alanmv12)
+```bash
+npm install
+npm run dev
+npm run build
+npm run preview
+```

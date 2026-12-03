@@ -247,3 +247,6 @@
   color: var(--color-dimmed);
   cursor: not-allowed;
 }
+.btnCocina { width:100%; padding:12px; margin-bottom:7px; background:#e8a020; color:#17120a; border-radius:var(--radius-md); font-weight:800; letter-spacing:1px; }
+.btnCocina:disabled { opacity:.35; cursor:not-allowed; }
+.sentLabel { color:#7bd889; font-size:11px; }

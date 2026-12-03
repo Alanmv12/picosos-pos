@@ -1,30 +1,29 @@
-// URL base de la API en XAMPP
-const BASE = 'http://localhost/picosos-api'
+// API del POS. Si VITE_API_BASE_URL está vacío, el sistema trabaja en modo local.
+const BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '')
 
-// Abre un turno en la base de datos y devuelve el id
-export async function apiAbrirTurno() {
-  const res = await fetch(`${BASE}/turnos.php?action=abrir`, {
-    method: 'POST',
-  })
-  return res.json()
+async function request(url, options) {
+  const response = await fetch(url, options)
+  if (!response.ok) throw new Error(`API respondió ${response.status}`)
+  return response.json()
 }
 
-// Cierra el turno en la base de datos
+export async function apiAbrirTurno() {
+  if (!BASE) return { id: null, local: true }
+  return request(`${BASE}/turnos.php?action=abrir`, { method: 'POST' })
+}
+
 export async function apiCerrarTurno(id_turno, total_turno, total_ventas) {
-  const res = await fetch(`${BASE}/turnos.php?action=cerrar`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+  if (!BASE || !id_turno) return { local: true }
+  return request(`${BASE}/turnos.php?action=cerrar`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ id_turno, total_turno, total_ventas }),
   })
-  return res.json()
 }
 
-// Guarda una venta completa con su detalle
 export async function apiRegistrarVenta(id_turno, mesa, total, items) {
-  const res = await fetch(`${BASE}/ventas.php`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+  if (!BASE || !id_turno) return { local: true }
+  return request(`${BASE}/ventas.php`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ id_turno, mesa, total, items }),
   })
-  return res.json()
 }

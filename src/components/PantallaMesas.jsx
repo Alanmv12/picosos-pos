@@ -7,6 +7,8 @@ export default function PantallaMesas({
   turnoAbierto,
   onAbrirTurno,
   onCerrarTurno,
+  onCocina,
+  pendientesCocina = 0,
 }) {
   return (
     <div className={styles.pantalla}>
@@ -79,6 +81,7 @@ export default function PantallaMesas({
       {/* Botón cerrar turno — abajo a la derecha, solo visible con turno abierto */}
       {turnoAbierto && (
         <div className={styles.turnoBar}>
+          <button className={styles.btnCocina} onClick={onCocina}>🍳 Cocina ({pendientesCocina})</button>
           <button className={styles.btnCerrarTurno} onClick={onCerrarTurno}>
             ⬛ Cerrar turno y descargar reporte
           </button>

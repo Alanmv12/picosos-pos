@@ -237,6 +237,9 @@
   bottom: 20px;
   right: 24px;
   z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .btnCerrarTurno {
@@ -259,3 +262,5 @@
 .btnCerrarTurno:active {
   transform: scale(0.97);
 }
+
+.btnCocina { background: #e8a020; color: #17120a; padding: 10px 16px; border-radius: 7px; font-weight: 700; margin-right: 10px; }

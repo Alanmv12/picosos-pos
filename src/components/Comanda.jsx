@@ -1,7 +1,8 @@
 import { fmtMXN } from '../data/menu'
 import styles from './Comanda.module.css'
 
-export default function Comanda({ items, onReducir, onQuitar, total, onPagar, onLimpiar, onGuardarYSalir }) {
+export default function Comanda({ items, onReducir, onQuitar, total, onPagar, onLimpiar, onGuardarYSalir, onEnviarCocina }) {
+  const pendientesCocina = items.reduce((sum, item) => sum + Math.max(0, item.cantidad - (item.enviadoCocina || 0)), 0)
   return (
     <aside className={styles.panel}>
       {/* Header */}
@@ -23,12 +24,13 @@ export default function Comanda({ items, onReducir, onQuitar, total, onPagar, on
           </div>
         ) : (
           items.map((item) => (
-            <div key={item.id} className={styles.item}>
+            <div key={item.lineId || item.id} className={styles.item}>
               {/* Controles de cantidad */}
               <div className={styles.controles}>
                 <button
                   className={styles.btnCantidad}
-                  onClick={() => onReducir(item.id)}
+                  onClick={() => onReducir(item.lineId || item.id)}
+                  disabled={item.cantidad <= (item.enviadoCocina || 0)}
                   aria-label="Reducir cantidad"
                 >
                   −
@@ -47,6 +49,7 @@ export default function Comanda({ items, onReducir, onQuitar, total, onPagar, on
               {/* Nombre y precio */}
               <div className={styles.info}>
                 <span className={styles.nombre}>{item.nombre}</span>
+                {(item.enviadoCocina || 0) > 0 && <small className={styles.sentLabel}>{item.enviadoCocina} enviado(s) a cocina</small>}
                 <span className={styles.precio}>{fmtMXN(item.precio)}</span>
               </div>
 
@@ -58,7 +61,7 @@ export default function Comanda({ items, onReducir, onQuitar, total, onPagar, on
               {/* Quitar */}
               <button
                 className={styles.btnQuitar}
-                onClick={() => onQuitar(item.id)}
+                onClick={() => onQuitar(item.lineId || item.id)}
                 aria-label="Quitar artículo"
               >
                 ✕
@@ -74,6 +77,13 @@ export default function Comanda({ items, onReducir, onQuitar, total, onPagar, on
           <span className={styles.totalLabel}>TOTAL</span>
           <span className={styles.totalMonto}>{fmtMXN(total)}</span>
         </div>
+        <button
+          className={styles.btnCocina}
+          onClick={onEnviarCocina}
+          disabled={pendientesCocina === 0}
+        >
+          ENVIAR A COCINA ({pendientesCocina})
+        </button>
         <button
           className={styles.btnPagar}
           onClick={onPagar}

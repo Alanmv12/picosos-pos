@@ -1,0 +1,12 @@
+{
+  "description": "Escenario demostrativo reproducible. Los tiempos son ficticios y deben sustituirse por mediciones del negocio.",
+  "now": 1796155200000,
+  "tasks": [
+    { "id": "T-001", "orderId": "MESA-1", "orderLabel": "Mesa 1", "productName": "Alitas 1/2 kg", "estimatedMinutes": 12, "createdAt": 1796154600000, "status": "pending" },
+    { "id": "T-002", "orderId": "MESA-1", "orderLabel": "Mesa 1", "productName": "Papas francesas", "estimatedMinutes": 5, "createdAt": 1796154600000, "status": "pending" },
+    { "id": "T-003", "orderId": "MESA-3", "orderLabel": "Mesa 3", "productName": "Boneless 300 g", "estimatedMinutes": 10, "createdAt": 1796154900000, "status": "pending" },
+    { "id": "T-004", "orderId": "LLEVAR-1", "orderLabel": "Para llevar", "productName": "Nachos", "estimatedMinutes": 4, "createdAt": 1796155020000, "status": "pending" },
+    { "id": "T-005", "orderId": "MESA-5", "orderLabel": "Mesa 5", "productName": "Alitas 1 kg", "estimatedMinutes": 18, "createdAt": 1796155080000, "status": "pending" },
+    { "id": "T-006", "orderId": "MESA-3", "orderLabel": "Mesa 3", "productName": "Refresco", "estimatedMinutes": 2, "createdAt": 1796154900000, "status": "pending" }
+  ]
+}

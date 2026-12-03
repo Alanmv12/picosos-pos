@@ -14,6 +14,7 @@ export const PRODUCTOS = [
   // ── ALITAS ──────────────────────────────────────────────────────────────
   {
     id: 'ali-medio',
+    tiempoPreparacion: 12, // Estimación inicial en minutos; ajustar con mediciones reales
     nombre: 'Alitas ½ kg',
     precio: 95,
     categoria: 'Alitas',
@@ -23,6 +24,7 @@ export const PRODUCTOS = [
   },
   {
     id: 'ali-kilo',
+    tiempoPreparacion: 20, // Estimación inicial en minutos; ajustar con mediciones reales
     nombre: 'Alitas 1 kg',
     precio: 170,
     categoria: 'Alitas',
@@ -34,6 +36,7 @@ export const PRODUCTOS = [
   // ── BONELESS ─────────────────────────────────────────────────────────────
   {
     id: 'bon-300',
+    tiempoPreparacion: 12, // Estimación inicial en minutos; ajustar con mediciones reales
     nombre: 'Boneless 300g',
     precio: 130,
     categoria: 'Boneless',
@@ -43,6 +46,7 @@ export const PRODUCTOS = [
   },
   {
     id: 'bon-kilo',
+    tiempoPreparacion: 22, // Estimación inicial en minutos; ajustar con mediciones reales
     nombre: 'Boneless 1 kg',
     precio: 350,
     categoria: 'Boneless',
@@ -54,6 +58,7 @@ export const PRODUCTOS = [
   // ── PAPAS ────────────────────────────────────────────────────────────────
   {
     id: 'pap-fran-300',
+    tiempoPreparacion: 6, // Estimación inicial en minutos; ajustar con mediciones reales
     nombre: 'Papas Francesa 300g',
     precio: 50,
     categoria: 'Papas',
@@ -62,6 +67,7 @@ export const PRODUCTOS = [
   },
   {
     id: 'pap-fran-600',
+    tiempoPreparacion: 8, // Estimación inicial en minutos; ajustar con mediciones reales
     nombre: 'Papas Francesa 600g',
     precio: 90,
     categoria: 'Papas',
@@ -70,6 +76,7 @@ export const PRODUCTOS = [
   },
   {
     id: 'pap-gajo-250',
+    tiempoPreparacion: 8, // Estimación inicial en minutos; ajustar con mediciones reales
     nombre: 'Papas Gajo 250g',
     precio: 60,
     categoria: 'Papas',
@@ -78,6 +85,7 @@ export const PRODUCTOS = [
   },
   {
     id: 'pap-gajo-500',
+    tiempoPreparacion: 11, // Estimación inicial en minutos; ajustar con mediciones reales
     nombre: 'Papas Gajo 500g',
     precio: 100,
     categoria: 'Papas',
@@ -86,6 +94,7 @@ export const PRODUCTOS = [
   },
   {
     id: 'pap-salchi',
+    tiempoPreparacion: 9, // Estimación inicial en minutos; ajustar con mediciones reales
     nombre: 'Papas + Salchipulpos',
     precio: 60,
     categoria: 'Papas',
@@ -94,6 +103,7 @@ export const PRODUCTOS = [
   },
   {
     id: 'pap-waffle',
+    tiempoPreparacion: 12, // Estimación inicial en minutos; ajustar con mediciones reales
     nombre: 'Papas Waffle + Pollo',
     precio: 70,
     categoria: 'Papas',
@@ -102,6 +112,7 @@ export const PRODUCTOS = [
   },
   {
     id: 'pap-cheddar',
+    tiempoPreparacion: 8, // Estimación inicial en minutos; ajustar con mediciones reales
     nombre: 'Papas Cheddar + Tocino',
     precio: 70,
     categoria: 'Papas',
@@ -112,6 +123,7 @@ export const PRODUCTOS = [
   // ── SNACKS ───────────────────────────────────────────────────────────────
   {
     id: 'sal-nat',
+    tiempoPreparacion: 7, // Estimación inicial en minutos; ajustar con mediciones reales
     nombre: 'Salchipulpos Naturales',
     precio: 65,
     categoria: 'Snacks',
@@ -120,6 +132,7 @@ export const PRODUCTOS = [
   },
   {
     id: 'sal-pic',
+    tiempoPreparacion: 8, // Estimación inicial en minutos; ajustar con mediciones reales
     nombre: 'Salpicosos',
     precio: 70,
     categoria: 'Snacks',
@@ -129,6 +142,7 @@ export const PRODUCTOS = [
   },
   {
     id: 'nachos',
+    tiempoPreparacion: 4, // Estimación inicial en minutos; ajustar con mediciones reales
     nombre: 'Nachos',
     precio: 70,
     categoria: 'Snacks',
@@ -137,6 +151,7 @@ export const PRODUCTOS = [
   },
   {
     id: 'band-1',
+    tiempoPreparacion: 6, // Estimación inicial en minutos; ajustar con mediciones reales
     nombre: 'Banderilla x1',
     precio: 35,
     categoria: 'Snacks',
@@ -145,6 +160,7 @@ export const PRODUCTOS = [
   },
   {
     id: 'band-2',
+    tiempoPreparacion: 9, // Estimación inicial en minutos; ajustar con mediciones reales
     nombre: 'Banderilla x2',
     precio: 60,
     categoria: 'Snacks',
@@ -153,6 +169,7 @@ export const PRODUCTOS = [
   },
   {
     id: 'ques-1',
+    tiempoPreparacion: 6, // Estimación inicial en minutos; ajustar con mediciones reales
     nombre: 'Quesitos x1',
     precio: 35,
     categoria: 'Snacks',
@@ -162,6 +179,7 @@ export const PRODUCTOS = [
   },
   {
     id: 'ques-3',
+    tiempoPreparacion: 9, // Estimación inicial en minutos; ajustar con mediciones reales
     nombre: 'Quesitos x3',
     precio: 80,
     categoria: 'Snacks',
@@ -171,6 +189,7 @@ export const PRODUCTOS = [
   },
   {
     id: 'picositos',
+    tiempoPreparacion: 8, // Estimación inicial en minutos; ajustar con mediciones reales
     nombre: 'Picositos 4pz',
     precio: 60,
     categoria: 'Snacks',
@@ -179,6 +198,7 @@ export const PRODUCTOS = [
   },
   {
     id: 'choco-6',
+    tiempoPreparacion: 8, // Estimación inicial en minutos; ajustar con mediciones reales
     nombre: 'Choco-Balls 6pz',
     precio: 50,
     categoria: 'Snacks',
@@ -187,6 +207,7 @@ export const PRODUCTOS = [
   },
   {
     id: 'choco-10',
+    tiempoPreparacion: 11, // Estimación inicial en minutos; ajustar con mediciones reales
     nombre: 'Choco-Balls 10pz',
     precio: 75,
     categoria: 'Snacks',
@@ -195,6 +216,7 @@ export const PRODUCTOS = [
   },
   {
     id: 'infantil',
+    tiempoPreparacion: 12, // Estimación inicial en minutos; ajustar con mediciones reales
     nombre: 'Menú Infantil',
     precio: 90,
     categoria: 'Snacks',
@@ -205,6 +227,7 @@ export const PRODUCTOS = [
   // ── BEBIDAS ───────────────────────────────────────────────────────────────
   {
     id: 'refresco',
+    tiempoPreparacion: 1, // Estimación inicial en minutos; ajustar con mediciones reales
     nombre: 'Refresco',
     precio: 23,
     categoria: 'Bebidas',
